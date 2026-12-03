@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>860</width><height>275</height></rect>
+  </property>
+  <property name="windowTitle"><string>PI E-816 Piezos</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="caInclude" name="pzt1">
+    <property name="geometry"><rect><x>0</x><y>0</y><width>425</width><height>270</height></rect></property>
+    <property name="macro"><string>P=18ID:Mono:DCM:,R=pzt1:,MP=18ID:Mono:DCMPiezo:,M=m1</string></property>
+    <property name="filename"><string>pi_e816_piezo.ui</string></property>
+   </widget>
+   <widget class="caInclude" name="pzt2">
+    <property name="geometry"><rect><x>430</x><y>0</y><width>425</width><height>270</height></rect></property>
+    <property name="macro"><string>P=18ID:Mono:DMM:,R=pzt2:,MP=18ID:Mono:DMMPiezo:,M=m1</string></property>
+    <property name="filename"><string>pi_e816_piezo.ui</string></property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

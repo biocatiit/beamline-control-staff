@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>420</width><height>270</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>PI E-816 Piezo $(P)$(R)</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+
+   <widget class="caLabel" name="title">
+    <property name="geometry"><rect><x>10</x><y>8</y><width>400</width><height>24</height></rect></property>
+    <property name="text"><string>PI E-816 piezo: $(P)$(R)</string></property>
+   </widget>
+
+   <widget class="caLabel" name="lbl_volts">
+    <property name="geometry"><rect><x>10</x><y>45</y><width>150</width><height>24</height></rect></property>
+    <property name="text"><string>Voltage setpoint (V)</string></property>
+   </widget>
+   <widget class="caTextEntry" name="volts_set">
+    <property name="geometry"><rect><x>170</x><y>45</y><width>120</width><height>24</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Volts</string></property>
+   </widget>
+
+   <widget class="caLabel" name="lbl_voltsrbv">
+    <property name="geometry"><rect><x>10</x><y>80</y><width>150</width><height>24</height></rect></property>
+    <property name="text"><string>Voltage readback (V)</string></property>
+   </widget>
+   <widget class="caLineEdit" name="volts_rbv">
+    <property name="geometry"><rect><x>170</x><y>80</y><width>120</width><height>24</height></rect></property>
+    <property name="channel"><string>$(P)$(R)VoltsRBV</string></property>
+   </widget>
+   <widget class="caMessageButton" name="read_all">
+    <property name="geometry"><rect><x>300</x><y>80</y><width>110</width><height>24</height></rect></property>
+    <property name="label"><string>Read All</string></property>
+    <property name="channel"><string>$(P)$(R)ReadAll.PROC</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+
+   <widget class="caLabel" name="lbl_pos">
+    <property name="geometry"><rect><x>10</x><y>115</y><width>150</width><height>24</height></rect></property>
+    <property name="text"><string>Position (motor RBV)</string></property>
+   </widget>
+   <widget class="caLineEdit" name="pos_rbv">
+    <property name="geometry"><rect><x>170</x><y>115</y><width>120</width><height>24</height></rect></property>
+    <property name="channel"><string>$(MP)$(M).RBV</string></property>
+   </widget>
+
+   <widget class="caLabel" name="lbl_poll">
+    <property name="geometry"><rect><x>10</x><y>150</y><width>150</width><height>24</height></rect></property>
+    <property name="text"><string>Position poll rate</string></property>
+   </widget>
+   <widget class="caMenu" name="poll_rate">
+    <property name="geometry"><rect><x>170</x><y>150</y><width>120</width><height>24</height></rect></property>
+    <property name="channel"><string>$(MP)$(M)Poll.SCAN</string></property>
+   </widget>
+
+   <widget class="caLabel" name="lbl_err">
+    <property name="geometry"><rect><x>10</x><y>185</y><width>150</width><height>24</height></rect></property>
+    <property name="text"><string>Controller error code</string></property>
+   </widget>
+   <widget class="caLineEdit" name="err_code">
+    <property name="geometry"><rect><x>170</x><y>185</y><width>120</width><height>24</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ErrCode</string></property>
+   </widget>
+   <widget class="caMessageButton" name="err_read">
+    <property name="geometry"><rect><x>300</x><y>185</y><width>110</width><height>24</height></rect></property>
+    <property name="label"><string>Read ERR?</string></property>
+    <property name="channel"><string>$(P)$(R)ErrCode.PROC</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+
+   <widget class="caLabel" name="warn">
+    <property name="geometry"><rect><x>10</x><y>222</y><width>400</width><height>44</height></rect></property>
+    <property name="text"><string>Position follows the poll rate (Passive = no updates). Voltage updates only when Read All is pressed. Reading ERR? clears the controller error.</string></property>
+   </widget>
+
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
