@@ -327,8 +327,6 @@ class EPICSLauncherPanel(wx.Panel):
             border=self._FromDIP(5))
         col2_sizer.Add(aps_sizer, flag=wx.EXPAND|wx.BOTTOM,
             border=self._FromDIP(5))
-        col2_sizer.Add(amp_sizer, flag=wx.EXPAND|wx.BOTTOM,
-            border=self._FromDIP(5))
 
         col3_sizer = wx.BoxSizer(wx.VERTICAL)
         col3_sizer.Add(amp_sizer, flag=wx.EXPAND|wx.BOTTOM,
