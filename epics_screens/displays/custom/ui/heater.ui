@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1200</width><height>700</height></rect></property>
+  <property name="windowTitle"><string>diraTRON heater $(R)</string></property>
+  <widget class="QWidget" name="centralwidget">
+
+   <!-- Title row: name, comm LED, and the two banners share one row -->
+   <widget class="caLineEdit" name="title">
+    <property name="geometry"><rect><x>10</x><y>5</y><width>400</width><height>28</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Desc</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+   <widget class="caLed" name="ledComm">
+    <property name="geometry"><rect><x>420</x><y>11</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)CommOK</string></property>
+    <property name="trueColor"><color><red>0</red><green>200</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lblComm">
+    <property name="geometry"><rect><x>444</x><y>9</y><width>110</width><height>20</height></rect></property>
+    <property name="text"><string>Comm OK</string></property>
+    <property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+   </widget>
+   <widget class="caLabel" name="bannerComm">
+    <property name="geometry"><rect><x>570</x><y>7</y><width>250</width><height>24</height></rect></property>
+    <property name="text"><string>COMM LOSS - values STALE</string></property>
+    <property name="foreground"><color><red>255</red><green>255</green><blue>255</blue></color></property>
+    <property name="background"><color><red>200</red><green>0</green><blue>0</blue></color></property>
+    <property name="visibility"><enum>caLabel::IfZero</enum></property>
+    <property name="channel"><string>$(P)$(R)CommOK</string></property>
+   </widget>
+   <widget class="caLabel" name="bannerManual">
+    <property name="geometry"><rect><x>825</x><y>7</y><width>365</width><height>24</height></rect></property>
+    <property name="text"><string>MANUAL - output held. Hold Back &gt;2 s on panel to exit</string></property>
+    <property name="foreground"><color><red>0</red><green>0</green><blue>0</blue></color></property>
+    <property name="background"><color><red>255</red><green>160</green><blue>0</blue></color></property>
+    <property name="visibility"><enum>caLabel::IfNotZero</enum></property>
+    <property name="channel"><string>$(P)$(R)ManualActive</string></property>
+   </widget>
+
+   <!-- ============ LEFT COLUMN: process, status, setpoint ============ -->
+   <widget class="caLabel" name="hdrProc"><property name="geometry"><rect><x>10</x><y>44</y><width>200</width><height>20</height></rect></property><property name="text"><string>Process (read-only)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLabel" name="l1"><property name="geometry"><rect><x>10</x><y>68</y><width>150</width><height>22</height></rect></property><property name="text"><string>Temperature</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r1">
+    <property name="geometry"><rect><x>165</x><y>68</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Temp</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+    <property name="unitsEnabled"><bool>true</bool></property>
+   </widget>
+   <widget class="caLabel" name="l2"><property name="geometry"><rect><x>10</x><y>96</y><width>150</width><height>22</height></rect></property><property name="text"><string>Setpoint (SP1_RBV)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r2">
+    <property name="geometry"><rect><x>165</x><y>96</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)SP1_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+    <property name="unitsEnabled"><bool>true</bool></property>
+   </widget>
+   <widget class="caLabel" name="l3"><property name="geometry"><rect><x>10</x><y>124</y><width>150</width><height>22</height></rect></property><property name="text"><string>Deviation (SP - actual)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r3">
+    <property name="geometry"><rect><x>165</x><y>124</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Deviation</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caLabel" name="l4"><property name="geometry"><rect><x>10</x><y>152</y><width>150</width><height>22</height></rect></property><property name="text"><string>Output level</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r4">
+    <property name="geometry"><rect><x>165</x><y>152</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)OutLevel</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+    <property name="unitsEnabled"><bool>true</bool></property>
+   </widget>
+   <widget class="caLabel" name="l5"><property name="geometry"><rect><x>10</x><y>180</y><width>150</width><height>22</height></rect></property><property name="text"><string>AOut (units unverified)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r5">
+    <property name="geometry"><rect><x>165</x><y>180</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)AOut</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+
+   <widget class="caLabel" name="l6"><property name="geometry"><rect><x>300</x><y>68</y><width>110</width><height>22</height></rect></property><property name="text"><string>Mode</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r6">
+    <property name="geometry"><rect><x>415</x><y>68</y><width>170</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Mode</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caLabel" name="l7"><property name="geometry"><rect><x>300</x><y>96</y><width>110</width><height>22</height></rect></property><property name="text"><string>Active SP number</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r7">
+    <property name="geometry"><rect><x>415</x><y>96</y><width>170</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)SPNumber</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caLabel" name="l8"><property name="geometry"><rect><x>300</x><y>124</y><width>110</width><height>22</height></rect></property><property name="text"><string>Temp error code</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="r8">
+    <property name="geometry"><rect><x>415</x><y>124</y><width>170</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)TempErr</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+
+   <!-- Status LEDs: gray = normal, lit = attention.
+        LED 16x16 at row_y+2, label 20 high at row_y, left-aligned 8 px right of the LED. -->
+   <widget class="caLabel" name="hdrStat"><property name="geometry"><rect><x>10</x><y>214</y><width>400</width><height>20</height></rect></property><property name="text"><string>Status (gray = normal, lit = attention)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLed" name="ledMan">
+    <property name="geometry"><rect><x>10</x><y>240</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ManualActive</string></property>
+    <property name="trueColor"><color><red>255</red><green>160</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lm"><property name="geometry"><rect><x>34</x><y>238</y><width>240</width><height>20</height></rect></property><property name="text"><string>Manual mode active</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLed" name="ledMre">
+    <property name="geometry"><rect><x>10</x><y>264</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ManualRangeErr</string></property>
+    <property name="trueColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lmre"><property name="geometry"><rect><x>34</x><y>262</y><width>240</width><height>20</height></rect></property><property name="text"><string>Manual due to range error</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLed" name="ledAt">
+    <property name="geometry"><rect><x>10</x><y>288</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)AutotuneActive</string></property>
+    <property name="trueColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lat"><property name="geometry"><rect><x>34</x><y>286</y><width>240</width><height>20</height></rect></property><property name="text"><string>Autotuning active</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLed" name="ledOff">
+    <property name="geometry"><rect><x>10</x><y>312</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ControllerOff</string></property>
+    <property name="trueColor"><color><red>255</red><green>160</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="loff"><property name="geometry"><rect><x>34</x><y>310</y><width>240</width><height>20</height></rect></property><property name="text"><string>Controller switched off</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLed" name="ledLoop">
+    <property name="geometry"><rect><x>300</x><y>240</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)LoopAlarm</string></property>
+    <property name="trueColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lloop"><property name="geometry"><rect><x>324</x><y>238</y><width>260</width><height>20</height></rect></property><property name="text"><string>Control loop alarm</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <widget class="caLed" name="ledOl">
+    <property name="geometry"><rect><x>300</x><y>264</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)OutLevelAlarm</string></property>
+    <property name="trueColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lol"><property name="geometry"><rect><x>324</x><y>262</y><width>260</width><height>20</height></rect></property><property name="text"><string>Output level alarm</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <!-- SPNumberChk is true when SP1 is active (normal): gray when true, red when false. -->
+   <widget class="caLed" name="ledSpn">
+    <property name="geometry"><rect><x>300</x><y>288</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)SPNumberChk</string></property>
+    <property name="trueColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+    <property name="falseColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lspn"><property name="geometry"><rect><x>324</x><y>286</y><width>260</width><height>20</height></rect></property><property name="text"><string>Setpoint 1 not active</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <!-- Setpoint entry -->
+   <widget class="caLabel" name="hdrSp"><property name="geometry"><rect><x>10</x><y>346</y><width>400</width><height>20</height></rect></property><property name="text"><string>Setpoint entry (-200 to 30 C, clamped)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caTextEntry" name="entSp">
+    <property name="geometry"><rect><x>10</x><y>370</y><width>130</width><height>26</height></rect></property>
+    <property name="channel"><string>$(P)$(R)SP1</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+   <widget class="caLabel" name="noteSp"><property name="geometry"><rect><x>150</x><y>370</y><width>435</width><height>26</height></rect></property><property name="text"><string>Entry only. Reads 0 after an IOC restart. Use SP1_RBV above.</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <!-- ============ RIGHT COLUMN (x = 610): tuning and commands ============ -->
+   <widget class="caLabel" name="hdrPid">
+    <property name="geometry"><rect><x>610</x><y>44</y><width>580</width><height>22</height></rect></property>
+    <property name="text"><string>TUNING - writes to controller RAM (lost at power cycle)</string></property>
+    <property name="foreground"><color><red>0</red><green>0</green><blue>0</blue></color></property>
+    <property name="background"><color><red>255</red><green>160</green><blue>0</blue></color></property>
+    <property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+   </widget>
+   <widget class="caLabel" name="noteTune"><property name="geometry"><rect><x>610</x><y>68</y><width>580</width><height>22</height></rect></property><property name="text"><string>Readback updates ~25 s after a write (20 s poll). Entry boxes are NOT readbacks.</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="c1"><property name="geometry"><rect><x>610</x><y>96</y><width>110</width><height>18</height></rect></property><property name="text"><string>Parameter</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="c2"><property name="geometry"><rect><x>730</x><y>96</y><width>110</width><height>18</height></rect></property><property name="text"><string>Readback</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="c3"><property name="geometry"><rect><x>850</x><y>96</y><width>110</width><height>18</height></rect></property><property name="text"><string>New value</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+
+   <!-- Structure -->
+   <widget class="caLabel" name="t0l"><property name="geometry"><rect><x>610</x><y>118</y><width>110</width><height>22</height></rect></property><property name="text"><string>Structure</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t0r">
+    <property name="geometry"><rect><x>730</x><y>118</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ControlStruct_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caMenu" name="t0e">
+    <property name="geometry"><rect><x>850</x><y>118</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ControlStruct</string></property>
+   </widget>
+
+   <!-- Xp1 -->
+   <widget class="caLabel" name="t1l"><property name="geometry"><rect><x>610</x><y>146</y><width>110</width><height>22</height></rect></property><property name="text"><string>Xp1 (&gt;0)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t1r">
+    <property name="geometry"><rect><x>730</x><y>146</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Xp1_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caTextEntry" name="t1e">
+    <property name="geometry"><rect><x>850</x><y>146</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Xp1</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+
+   <!-- Tv1 -->
+   <widget class="caLabel" name="t2l"><property name="geometry"><rect><x>610</x><y>174</y><width>110</width><height>22</height></rect></property><property name="text"><string>Tv1 (s)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t2r">
+    <property name="geometry"><rect><x>730</x><y>174</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Tv1_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caTextEntry" name="t2e">
+    <property name="geometry"><rect><x>850</x><y>174</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Tv1</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+
+   <!-- Tn1 -->
+   <widget class="caLabel" name="t3l"><property name="geometry"><rect><x>610</x><y>202</y><width>110</width><height>22</height></rect></property><property name="text"><string>Tn1 (s)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t3r">
+    <property name="geometry"><rect><x>730</x><y>202</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Tn1_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caTextEntry" name="t3e">
+    <property name="geometry"><rect><x>850</x><y>202</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Tn1</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+
+   <!-- Y0 -->
+   <widget class="caLabel" name="t4l"><property name="geometry"><rect><x>610</x><y>230</y><width>110</width><height>22</height></rect></property><property name="text"><string>Y0 (%)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t4r">
+    <property name="geometry"><rect><x>730</x><y>230</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Y0_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caTextEntry" name="t4e">
+    <property name="geometry"><rect><x>850</x><y>230</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Y0</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+
+   <!-- Y1 -->
+   <widget class="caLabel" name="t5l"><property name="geometry"><rect><x>610</x><y>258</y><width>110</width><height>22</height></rect></property><property name="text"><string>Y1 max (%)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t5r">
+    <property name="geometry"><rect><x>730</x><y>258</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Y1_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caTextEntry" name="t5e">
+    <property name="geometry"><rect><x>850</x><y>258</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Y1</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+
+   <!-- Y2 -->
+   <widget class="caLabel" name="t6l"><property name="geometry"><rect><x>610</x><y>286</y><width>110</width><height>22</height></rect></property><property name="text"><string>Y2 min (%)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLineEdit" name="t6r">
+    <property name="geometry"><rect><x>730</x><y>286</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Y2_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+   <widget class="caTextEntry" name="t6e">
+    <property name="geometry"><rect><x>850</x><y>286</y><width>110</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Y2</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+
+   <!-- Commands: all NOT RUN -->
+   <widget class="caLabel" name="hdrCmd">
+    <property name="geometry"><rect><x>610</x><y>324</y><width>580</width><height>22</height></rect></property>
+    <property name="text"><string>COMMANDS - UNTESTED, behavior unknown. Do not press without a supervised test plan.</string></property>
+    <property name="foreground"><color><red>255</red><green>255</green><blue>255</blue></color></property>
+    <property name="background"><color><red>200</red><green>0</green><blue>0</blue></color></property>
+    <property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+   </widget>
+   <widget class="caMessageButton" name="bAts">
+    <property name="geometry"><rect><x>610</x><y>352</y><width>108</width><height>30</height></rect></property>
+    <property name="label"><string>Autotune START</string></property>
+    <property name="channel"><string>$(P)$(R)AutotuneStart</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+   <widget class="caMessageButton" name="bata">
+    <property name="geometry"><rect><x>722</x><y>352</y><width>108</width><height>30</height></rect></property>
+    <property name="label"><string>Autotune abort</string></property>
+    <property name="channel"><string>$(P)$(R)AutotuneAbort</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+   <widget class="caMessageButton" name="bAuto">
+    <property name="geometry"><rect><x>834</x><y>352</y><width>108</width><height>30</height></rect></property>
+    <property name="label"><string>Go automatic</string></property>
+    <property name="channel"><string>$(P)$(R)GoAuto</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+   <widget class="caMessageButton" name="bAck">
+    <property name="geometry"><rect><x>946</x><y>352</y><width>108</width><height>30</height></rect></property>
+    <property name="label"><string>Ack limits</string></property>
+    <property name="channel"><string>$(P)$(R)AckLimits</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+   <widget class="caMessageButton" name="bSave">
+    <property name="geometry"><rect><x>1058</x><y>352</y><width>108</width><height>30</height></rect></property>
+    <property name="label"><string>Save to EEPROM</string></property>
+    <property name="channel"><string>$(P)$(R)SaveConfig</string></property>
+    <property name="pressMessage"><string>1</string></property>
+   </widget>
+   <widget class="caLabel" name="s1"><property name="geometry"><rect><x>610</x><y>384</y><width>108</width><height>18</height></rect></property><property name="text"><string>NOT RUN (high risk)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="s2"><property name="geometry"><rect><x>722</x><y>384</y><width>108</width><height>18</height></rect></property><property name="text"><string>NOT RUN</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="s3"><property name="geometry"><rect><x>834</x><y>384</y><width>108</width><height>18</height></rect></property><property name="text"><string>NOT RUN</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="s4"><property name="geometry"><rect><x>946</x><y>384</y><width>108</width><height>18</height></rect></property><property name="text"><string>NOT RUN</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="s5"><property name="geometry"><rect><x>1058</x><y>384</y><width>130</width><height>18</height></rect></property><property name="text"><string>NOT RUN (whole config)</string></property><property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property></widget>
+   <widget class="caLabel" name="noteCmd">
+    <property name="geometry"><rect><x>610</x><y>406</y><width>580</width><height>40</height></rect></property>
+    <property name="text"><string>Each button writes 1 once; the record stays at 1 (no auto-reset; write 0 to re-arm). Autotune may swing the output 0-100%. Save writes the WHOLE config to EEPROM (endurance undocumented).</string></property>
+    <property name="alignment"><set>Qt::AlignLeft|Qt::AlignTop</set></property>
+   </widget>
+
+   <!-- Trends, side by side below both columns.
+        YaxisScaling / YaxisLimitsMin / YaxisLimitsMax names are unverified; if the plots
+        still show 0-10, set fixed Y limits in Designer (left -10..40, right -5..105). -->
+   <widget class="caStripPlot" name="trendTemp">
+    <property name="geometry"><rect><x>10</x><y>456</y><width>580</width><height>235</height></rect></property>
+    <property name="channels"><string>$(P)$(R)Temp;$(P)$(R)SP1_RBV</string></property>
+    <property name="YaxisScaling"><enum>caStripPlot::fixedScale</enum></property>
+    <property name="YaxisLimitsMin"><string>-10;-10</string></property>
+    <property name="YaxisLimitsMax"><string>40;40</string></property>
+   </widget>
+   <widget class="caStripPlot" name="trendOut">
+    <property name="geometry"><rect><x>610</x><y>456</y><width>580</width><height>235</height></rect></property>
+    <property name="channels"><string>$(P)$(R)OutLevel</string></property>
+    <property name="YaxisScaling"><enum>caStripPlot::fixedScale</enum></property>
+    <property name="YaxisLimitsMin"><string>-5</string></property>
+    <property name="YaxisLimitsMax"><string>105</string></property>
+   </widget>
+
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget><class>caLabel</class><extends>QWidget</extends><header>caLabel</header></customwidget>
+  <customwidget><class>caLineEdit</class><extends>QWidget</extends><header>caLineEdit</header></customwidget>
+  <customwidget><class>caTextEntry</class><extends>QWidget</extends><header>caTextEntry</header></customwidget>
+  <customwidget><class>caMenu</class><extends>QWidget</extends><header>caMenu</header></customwidget>
+  <customwidget><class>caMessageButton</class><extends>QWidget</extends><header>caMessageButton</header></customwidget>
+  <customwidget><class>caLed</class><extends>QWidget</extends><header>caLed</header></customwidget>
+  <customwidget><class>caStripPlot</class><extends>QWidget</extends><header>caStripPlot</header></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

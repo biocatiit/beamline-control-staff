@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>556</width><height>430</height></rect></property>
+  <property name="windowTitle"><string>Mono heaters (diraTRON)</string></property>
+  <widget class="QWidget" name="centralwidget">
+
+   <widget class="caLabel" name="title">
+    <property name="geometry"><rect><x>10</x><y>4</y><width>536</width><height>24</height></rect></property>
+    <property name="text"><string>Monochromator heaters (18ID:Mono)</string></property>
+   </widget>
+
+   <widget class="caInclude" name="dmm1">
+    <property name="geometry"><rect><x>10</x><y>34</y><width>264</width><height>186</height></rect></property>
+    <property name="macro"><string>P=18ID:Mono:,R=DMM1Optic:TCtrl:</string></property>
+    <property name="filename"><string notr="true">heater_compact.ui</string></property>
+   </widget>
+   <widget class="caInclude" name="dcm1">
+    <property name="geometry"><rect><x>282</x><y>34</y><width>264</width><height>186</height></rect></property>
+    <property name="macro"><string>P=18ID:Mono:,R=DCM1Xtal:TCtrl:</string></property>
+    <property name="filename"><string notr="true">heater_compact.ui</string></property>
+   </widget>
+   <widget class="caInclude" name="dmm2">
+    <property name="geometry"><rect><x>10</x><y>230</y><width>264</width><height>186</height></rect></property>
+    <property name="macro"><string>P=18ID:Mono:,R=DMM2Optic:TCtrl:</string></property>
+    <property name="filename"><string notr="true">heater_compact.ui</string></property>
+   </widget>
+   <widget class="caInclude" name="dcm2">
+    <property name="geometry"><rect><x>282</x><y>230</y><width>264</width><height>186</height></rect></property>
+    <property name="macro"><string>P=18ID:Mono:,R=DCM2Xtal:TCtrl:</string></property>
+    <property name="filename"><string notr="true">heater_compact.ui</string></property>
+   </widget>
+
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget><class>caLabel</class><extends>QWidget</extends><header>caLabel</header></customwidget>
+  <customwidget><class>caInclude</class><extends>QWidget</extends><header>caInclude</header></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>264</width><height>186</height></rect></property>
+  <widget class="QWidget" name="centralwidget">
+
+   <widget class="caLineEdit" name="title">
+    <property name="geometry"><rect><x>4</x><y>2</y><width>200</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Desc</string></property>
+    <property name="colorMode"><enum>caLineEdit::Static</enum></property>
+   </widget>
+   <widget class="caLed" name="ledComm">
+    <property name="geometry"><rect><x>212</x><y>3</y><width>20</width><height>20</height></rect></property>
+    <property name="channel"><string>$(P)$(R)CommOK</string></property>
+    <property name="trueColor"><color><red>0</red><green>200</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+   </widget>
+
+   <widget class="caLabel" name="l1"><property name="geometry"><rect><x>4</x><y>30</y><width>70</width><height>22</height></rect></property><property name="text"><string>Temp</string></property></widget>
+   <widget class="caLineEdit" name="r1">
+    <property name="geometry"><rect><x>80</x><y>30</y><width>90</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Temp</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+    <property name="unitsEnabled"><bool>true</bool></property>
+   </widget>
+   <widget class="caLabel" name="stale">
+    <property name="geometry"><rect><x>176</x><y>30</y><width>84</width><height>22</height></rect></property>
+    <property name="text"><string>COMM LOSS</string></property>
+    <property name="foreground"><color><red>255</red><green>255</green><blue>255</blue></color></property>
+    <property name="background"><color><red>200</red><green>0</green><blue>0</blue></color></property>
+    <property name="visibility"><enum>caLabel::IfZero</enum></property>
+    <property name="channel"><string>$(P)$(R)CommOK</string></property>
+   </widget>
+
+   <widget class="caLabel" name="l2"><property name="geometry"><rect><x>4</x><y>56</y><width>70</width><height>22</height></rect></property><property name="text"><string>Setpoint</string></property></widget>
+   <widget class="caLineEdit" name="r2">
+    <property name="geometry"><rect><x>80</x><y>56</y><width>90</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)SP1_RBV</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+    <property name="unitsEnabled"><bool>true</bool></property>
+   </widget>
+   <widget class="caLabel" name="l3"><property name="geometry"><rect><x>4</x><y>82</y><width>70</width><height>22</height></rect></property><property name="text"><string>Output</string></property></widget>
+   <widget class="caLineEdit" name="r3">
+    <property name="geometry"><rect><x>80</x><y>82</y><width>90</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)OutLevel</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+    <property name="unitsEnabled"><bool>true</bool></property>
+   </widget>
+   <widget class="caLabel" name="l4"><property name="geometry"><rect><x>4</x><y>108</y><width>70</width><height>22</height></rect></property><property name="text"><string>Mode</string></property></widget>
+   <widget class="caLineEdit" name="r4">
+    <property name="geometry"><rect><x>80</x><y>108</y><width>120</width><height>22</height></rect></property>
+    <property name="channel"><string>$(P)$(R)Mode</string></property>
+    <property name="colorMode"><enum>caLineEdit::Alarm_Default</enum></property>
+   </widget>
+
+   <!-- Indicator row: three equal columns (x = 4, 92, 180).
+        LED 16x16 at y=140 and label 20 high at y=138 share a vertical center (148).
+        Gray = normal, color = needs attention. -->
+   <widget class="caLed" name="ledMan">
+    <property name="geometry"><rect><x>4</x><y>140</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)ManualActive</string></property>
+    <property name="trueColor"><color><red>255</red><green>160</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lman"><property name="geometry"><rect><x>24</x><y>138</y><width>58</width><height>20</height></rect></property><property name="text"><string>Manual</string></property></widget>
+
+   <widget class="caLed" name="ledLoop">
+    <property name="geometry"><rect><x>92</x><y>140</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)LoopAlarm</string></property>
+    <property name="trueColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lloop"><property name="geometry"><rect><x>112</x><y>138</y><width>58</width><height>20</height></rect></property><property name="text"><string>Loop alm</string></property></widget>
+
+   <widget class="caLed" name="ledOl">
+    <property name="geometry"><rect><x>180</x><y>140</y><width>16</width><height>16</height></rect></property>
+    <property name="channel"><string>$(P)$(R)OutLevelAlarm</string></property>
+    <property name="trueColor"><color><red>220</red><green>0</green><blue>0</blue></color></property>
+    <property name="falseColor"><color><red>90</red><green>90</green><blue>90</blue></color></property>
+   </widget>
+   <widget class="caLabel" name="lol"><property name="geometry"><rect><x>200</x><y>138</y><width>58</width><height>20</height></rect></property><property name="text"><string>Out alm</string></property></widget>
+
+   <widget class="caRelatedDisplay" name="detail">
+    <property name="geometry"><rect><x>4</x><y>160</y><width>110</width><height>24</height></rect></property>
+    <property name="label"><string>More</string></property>
+    <property name="labels"><string>More</string></property>
+    <property name="files"><string>heater.ui</string></property>
+    <property name="args"><string>P=$(P),R=$(R)</string></property>
+   </widget>
+
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget><class>caLabel</class><extends>QWidget</extends><header>caLabel</header></customwidget>
+  <customwidget><class>caLineEdit</class><extends>QWidget</extends><header>caLineEdit</header></customwidget>
+  <customwidget><class>caLed</class><extends>QWidget</extends><header>caLed</header></customwidget>
+  <customwidget><class>caRelatedDisplay</class><extends>QWidget</extends><header>caRelatedDisplay</header></customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
